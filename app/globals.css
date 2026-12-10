@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #013a5d;        /* titres, liens nav */
+  --color-body: #34617d;        /* texte courant */
+  --color-muted: #809cae;       /* texte gris */
+  --color-brand: #7592ee;       /* liens / boutons bleus */
+  --color-brand-dark: #5373da;  /* hover */
+  --color-brand-fill: #6f8dee;  /* "Trouver un médecin" */
+  --color-soft: #f7f6f6;        /* fonds gris clair */
+  --color-line: #e5ebee;        /* bordures */
+  --color-deep: #02324f;        /* bannière, cookies, bas de footer */
+  --color-don: #a34271;         /* bouton don */
+  --color-don-dark: #7e1447;
+  --font-styrene: "Styrene A Web", "Helvetica Neue", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Police du site : mets les .woff2 dans /public/fonts/ (sinon fallback Helvetica/Arial) */
+@font-face {
+  font-family: "Styrene A Web";
+  src: url("/fonts/StyreneA-Light-Web.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Styrene A Web";
+  src: url("/fonts/StyreneA-Regular-Web.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: #34617d;
+  font-family: var(--font-styrene);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
